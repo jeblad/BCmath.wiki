@@ -23,7 +23,7 @@ With multiply the problem gets more pronounced
 	1.2 × 1.2
 	   24
 	  12?
-	  14?
+	  144
 
 The summation will then contain digits without sufficient certainty, unless the answer is rounded or otherwise truncated.
 
