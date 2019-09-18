@@ -26,3 +26,7 @@ With multiply the problem gets more pronounced
 	  14?
 
 The summation will then contain digits without sufficient certainty, unless the answer is rounded or otherwise truncated.
+
+## Arbitrary-precision fixed-point arithmetic
+
+This library implements arbitrary-precision fixed-point arithmetic by scaling (shifting) arbitrary-precision integers. This is a rather simple solution that solves most problems with big numbers. It has some additional support for converting floating-point numbers into such fixed-point numbers. It does not implement so-called arbitrary-precision floating-point arithmetic.
