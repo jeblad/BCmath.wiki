@@ -30,3 +30,35 @@ The summation will then contain digits without sufficient certainty, unless the 
 ## Arbitrary-precision fixed-point arithmetic
 
 This library implements arbitrary-precision fixed-point arithmetic by scaling (shifting) arbitrary-precision integers. This is a rather simple solution that solves most problems with big numbers. It has some additional support for converting floating-point numbers into such fixed-point numbers. It does not implement so-called arbitrary-precision floating-point arithmetic.
+
+## Representation
+
+Numbers are represented during calculations as a [significand](https://en.wikipedia.org/wiki/Significand) that contains a sign and an integral part, and may also contain a decimal point and a fractional part. Withing Lua the “numbers” are stored inside closures that export its members as tables, and can also contain undefined “numbers”. It is not possible to use those for calculations. The exported API can use Lua numbers as arguments, and also raw strings.
+
+Raw strings as arguments can be written in [scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) and some [engineering notations](https://en.wikipedia.org/wiki/Engineering_notation). It does not support localized notation, but other functions may support this.
+
+Examples on valid numbers
+
+- 123
+- +123 – 'plus sign' (U+002B)
+- −123 - 'minus sign' (U+2212)
+- -123 - 'minus hyphen' (U+002D)
+- 123.456
+- 123 . 456 – adding spaces should not create problems
+- 123.456×10+789 – 'multiplication sign' (U+00D7)
+- 123.456×10⁷⁸⁹ – exponent with superscript digits, also superscript plus and minus
+- 123 . 456 × 10 + ⁷⁸⁹ – can mix ordinary plus-minus and superscript digits
+- 123.456e+789 – engineering notation
+- 123.456e⁷⁸⁹ – engineering notation with superscript
+- 123.456E789 – 'capital E' (Algol)
+- 123.456D789 – 'capital D' (FORTRAN, Sharp)
+- 123.456⏨789 – 'decimal exponent symbol' (Unicode)
+- 123.456&789 – 'ampersand' (Simula)
+- 123.456𝗘789 – 'mathematical sans-serif capital E' (Texas) 
+- 123.456^789
+
+It is not clear whether only ordinary letters should be allowed, or all the mathematical variants.
+
+Superscript can only be used for the exponent, and only after an exponent marker has been found.
+
+If a string (or number) fails to decode, then the value will become undefined,and later use of that number will fail.
