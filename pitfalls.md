@@ -1,64 +1,99 @@
-# Pitfalls
+# Vagrant
 
-This describes common pitfalls with the [BCmath extension](https://www.mediawiki.org/wiki/Extension:BCmath), the [bcmath library](https://www.php.net/manual/en/book.bc.php), and the [bc programming language](https://en.wikipedia.org/wiki/Bc_(programming_language)).
+## Minimal setup
 
-## Modulo operation
+This extension uses [Mediawiki-Vagrant](https://www.mediawiki.org/wiki/MediaWiki-Vagrant), and a complete setup can be made quite easily.
 
-The [modulo operation](https://en.wikipedia.org/wiki/Modulo_operation) exists in several variants. In particular Lua uses *floored division* while Bc uses *truncated division*. For the most common situations, where both dividend and divisor is positive, the results are the same. Any use where dividend or divisor, or both, are negative might give discrepancies. This does not imply that any specific variant is wrong, they are just different.
+1. Make sure you have Vagrant, etc, prepare a development directory, and move to that directory.
+2. Clone Mediawiki
 
-## False precision
+       git clone --recursive https://gerrit.wikimedia.org/r/mediawiki/vagrant .
 
-Using [arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) can easily lead to [false precision](https://en.wikipedia.org/wiki/False_precision). Numbers with a given precision can be combined, for example with addition or multiply, and accumulate more and more digits.
+3. Add role unless [#?](https://gerrit.wikimedia.org/r/#/c/mediawiki/vagrant/+/?/) has been merged. (You need [git-review](https://www.mediawiki.org/wiki/Gerrit/git-review) to do this.)
 
-A simple example of addition
+        git review -d ?
 
-	  1.1?
-	+ 0.01
-	= 1,1?
+4. Run setup.
 
-Do we really have two decimal places, or just one? The second decimal place in the first number is really unknown, and we can't really say what is more likely.
+        ./setup.sh
 
-With multiply the problem gets more pronounced
+5. Enable the role for BCmath. This pulls inn the role for Scribunto, which pulls in additional roles.
 
-	1.2 × 1.2
-	   24
-	  12?
-	  144
+        vagrant roles enable bcmath
 
-The summation will then contain digits without sufficient certainty, unless the answer is rounded or otherwise truncated.
+6. Start the instance.
 
-## Arbitrary-precision fixed-point arithmetic
+        vagrant up
 
-This library implements arbitrary-precision fixed-point arithmetic by scaling (shifting) arbitrary-precision integers. This is a rather simple solution that solves most problems with big numbers. It has some additional support for converting floating-point numbers into such fixed-point numbers. It does not implement so-called arbitrary-precision floating-point arithmetic.
+7. Done.
 
-## Representation
+This should create a working environment with `phpmd`, `phpcs`, and `phpunit`. An actual call would be `composer unit`. See `scripts` in [composer.json](https://github.com/jeblad/BCmath/blob/master/composer.json) for all calls.
 
-Numbers are represented during calculations as a [significand](https://en.wikipedia.org/wiki/Significand) that contains a sign and an integral part, and may also contain a decimal point and a fractional part. Withing Lua the “numbers” are stored inside closures that export its members as tables, and can also contain undefined “numbers”. It is not possible to use those for calculations. The exported API can use Lua numbers as arguments, and also raw strings.
+### Problems
 
-Raw strings as arguments can be written in [scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) and some [engineering notations](https://en.wikipedia.org/wiki/Engineering_notation). It does not support localized notation, but other functions may support this.
+At [6.] there might be a problem during `git clone`. This can be usually be solved by a `vagrant reload`, and then a `git submodule update`, like so
 
-Examples on valid numbers
+```bash
+vagrant reload --provision
+git submodule update --init --recursive
+```
 
-- 123
-- +123 – 'plus sign' (U+002B)
-- −123 - 'minus sign' (U+2212)
-- -123 - 'minus hyphen' (U+002D)
-- 123.456
-- 123 . 456 – adding spaces should not create problems
-- 123.456×10+789 – 'multiplication sign' (U+00D7)
-- 123.456×10⁷⁸⁹ – exponent with superscript digits, also superscript plus and minus
-- 123 . 456 × 10 + ⁷⁸⁹ – can mix ordinary plus-minus and superscript digits
-- 123.456e+789 – engineering notation
-- 123.456e⁷⁸⁹ – engineering notation with superscript
-- 123.456E789 – 'capital E' (Algol)
-- 123.456D789 – 'capital D' (FORTRAN, Sharp)
-- 123.456⏨789 – 'decimal exponent symbol' (Unicode)
-- 123.456&789 – 'ampersand' (Simula)
-- 123.456𝗘789 – 'mathematical sans-serif capital E' (Texas) 
-- 123.456^789
+## Extended setup
 
-It is not clear whether only ordinary letters should be allowed, or all the mathematical variants.
+### Luarocks and ldoc
 
-Superscript can only be used for the exponent, and only after an exponent marker has been found.
+It is necessary to install `luarocks` and a few libs to recreate the generated docs.
 
-If a string (or number) fails to decode, then the value will become undefined,and later use of that number will fail.
+1. Install luarocks. This will pull in several additional packages, the most important is lua5.1.
+
+        sudo apt install luarocks
+
+2. Install ldoc. This will pull in several additional packages, like penlight, markdown, and luafilesystem.
+
+        sudo luarocks install ldoc
+
+3. Done.
+
+This should make a working `ldoc`. An actual call would be `composer ldoc`.
+
+## Import of pages
+
+A few pages for testing can be imported in the new instance.
+
+1. Open a terminal at the new Vagrant instance
+
+        vagrant ssh
+
+2. Go to the BCmath folder and import the pages.
+
+        cd /vagrant/mediawiki/extensions/BCmath
+        composer import
+
+3. Go to the mediawiki root, rebuild recent changes, and rebuild site stats.
+
+        cd /vagrant/mediawiki
+        php maintenance/rebuildrecentchanges.php
+        php maintenance/initSiteStats.php --update
+
+4. Done
+
+## Manual verification
+
+A few manual checks to verify proper operation.
+
+Run `composer import` to load the examples.
+
+Open the page “Module:Export-bcmath”, and go to the console. Posting the example code you should get the result described in the comment.
+
+```lua
+= type( p )            -- 'table'
+= mw.dumpObject( p )   -- this is the actual table
+```
+
+Open the page “Module:Hello-world”, and go to the console. Posting the example code you should get the result described in the comment.
+
+```lua
+= p._circumference( 0.696e9 ) -- calculate suns radius; 4373.0969737…
+```
+
+An alternative is to inspect the page “hello-world”, given that the test pages are imported.
