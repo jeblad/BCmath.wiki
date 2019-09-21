@@ -29,15 +29,6 @@ This extension uses [Mediawiki-Vagrant](https://www.mediawiki.org/wiki/MediaWiki
 
 This should create a working environment with `phpmd`, `phpcs`, and `phpunit`. An actual call would be `composer unit`. See `scripts` in [composer.json](https://github.com/jeblad/BCmath/blob/master/composer.json) for all calls.
 
-### Problems
-
-At [6.] there might be a problem during `git clone`. This can be usually be solved by a `vagrant reload`, and then a `git submodule update`, like so
-
-```bash
-vagrant reload --provision
-git submodule update --init --recursive
-```
-
 ## Extended setup
 
 ### Luarocks and ldoc
