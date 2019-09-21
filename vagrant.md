@@ -17,7 +17,7 @@ This extension uses [Mediawiki-Vagrant](https://www.mediawiki.org/wiki/MediaWiki
 
         ./setup.sh
 
-5. Enable the role for BCmath. This pulls inn the role for Scribunto, which pulls in additional roles.
+5. Enable the role for [Extension:BCmath](https://www.mediawiki.org/wiki/Extension:BCmath). This pulls inn the role for [Scribunto](https://www.mediawiki.org/wiki/Extension:Scribunto), which pulls in additional roles.
 
         vagrant roles enable bcmath
 
@@ -35,11 +35,11 @@ This should create a working environment with `phpmd`, `phpcs`, and `phpunit`. A
 
 It is necessary to install `luarocks` and a few libs to recreate the generated docs.
 
-1. Install luarocks. This will pull in several additional packages, the most important is lua5.1.
+1. Install [LuaRocks](https://en.wikipedia.org/wiki/LuaRocks). This will pull in several additional packages, the most important is lua5.1.
 
         sudo apt install luarocks
 
-2. Install ldoc. This will pull in several additional packages, like penlight, markdown, and luafilesystem.
+2. Install [ldoc](https://github.com/stevedonovan/LDoc). This will pull in several additional packages, like penlight, markdown, and luafilesystem.
 
         sudo luarocks install ldoc
 
