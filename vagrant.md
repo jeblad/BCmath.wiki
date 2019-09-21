@@ -9,9 +9,9 @@ This extension uses [Mediawiki-Vagrant](https://www.mediawiki.org/wiki/MediaWiki
 
        git clone --recursive https://gerrit.wikimedia.org/r/mediawiki/vagrant .
 
-3. Add role unless [#?](https://gerrit.wikimedia.org/r/#/c/mediawiki/vagrant/+/?/) has been merged. (You need [git-review](https://www.mediawiki.org/wiki/Gerrit/git-review) to do this.)
+3. Add role unless [#?](https://gerrit.wikimedia.org/r/#/c/mediawiki/vagrant/+/538243/) has been merged. (You need [git-review](https://www.mediawiki.org/wiki/Gerrit/git-review) to do this.)
 
-        git review -d ?
+        git review -d 538243
 
 4. Run setup.
 
