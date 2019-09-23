@@ -9,3 +9,4 @@
 - [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic)
 - [Wikipedia: bc (programming language)](https://en.wikipedia.org/wiki/Bc_(programming_language))
 - [PHP: BCMath Arbitrary Precision Mathematics](https://www.php.net/manual/book.bc.php)
+- Goldberg, David. [What Every Computer Scientist Should Know About Floating Point Arithmetic](http://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.39.2736), 1991.
