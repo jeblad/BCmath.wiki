@@ -4,7 +4,9 @@ This describes common pitfalls with the [BCmath extension](https://www.mediawiki
 
 ## Modulo operation
 
-The [modulo operation](https://en.wikipedia.org/wiki/Modulo_operation) exists in several variants. In particular Lua uses *floored division* while Bc uses *truncated division*. For the most common situations, where both dividend and divisor is positive, the results are the same. Any use where dividend or divisor, or both, are negative might give discrepancies. This does not imply that any specific variant is wrong, they are just different.
+The [modulo operation](https://en.wikipedia.org/wiki/Modulo_operation) exists in several variants. In particular the modulus operator “%” Lua use is a *floored division*, while the version implemented in the math library is a *truncated division*. Bc also use the *truncated division*. For the most common situations, where both dividend and divisor is positive, the results are the same. Any use where dividend or divisor, or both, are negative give discrepancies. This does not imply that any specific variant is wrong, they are just different.
+
+See also [Subject: [Bug] math.mod behaves differently than the modulus operator.](http://lua-users.org/lists/lua-l/2008-01/msg00597.html) from the Lua users list.
 
 ## False precision
 
