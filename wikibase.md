@@ -6,6 +6,8 @@ Wikibase numbers has some weirdness of its own, and some of them will have an im
 
 Example of stored number is `"+10.01"`, which follows the same assumptions as BCmath.
 
+Wikibase does not use infinite markers, but as BCmath does not store anything back to Wikibase that should not be a problem.
+
 ## Precision
 
 Numbers coming from Wikibase will have a max length imposed upon them, but the same restriction does not exist for BCmath. If a number is passed on through Wikibase, and the same number follows some other path, then those two numbers might not be the same. If the number is truncated, due to a string limit, then the number coming through Wikibase might be invalid. If the number is turned into a float (double) then it might have lost precision.
