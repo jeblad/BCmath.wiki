@@ -2,7 +2,7 @@
 
 *It is not clear whether units should be implemented.*
 
-The [SI system](https://en.wikipedia.org/wiki/SI_system) uses a *quantity*, a *prefix*, and a *dimension*. The first is a number, the second is a letter, an the last is a product of base units
+The [SI system](https://en.wikipedia.org/wiki/SI_system) uses a *quantity*, a *prefix*, and a *dimension*. The first is a number, the second is a letter, an the last is a product of base units ([The International System of Units (SI)](https://www.bipm.org/utils/common/pdf/si_brochure_8_en.pdf))
 
 dim Q = L<sup>α</sup>M<sup>β</sup>T<sup>γ</sup>I<sup>δ</sup>Θ<sup>ε</sup>N<sup>ζ</sup>J<sup>η</sup>
 
