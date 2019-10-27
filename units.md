@@ -25,3 +25,5 @@ If the operation is multiplication, then the powers will be added to the accumul
 If the operation is division or modulus, then the powers from the divisor will be subtracted from the dividend.
 
 Non SI units will be converted into SI units before processing, and then converted back into the same system if possible. Not being able to convert it back is not an error, but the units will then stay as SI units.
+
+Units are the last string of chars in the value, and should have a leading space (?)
