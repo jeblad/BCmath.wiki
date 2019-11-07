@@ -32,3 +32,4 @@ Units are the last string of chars in the value, and should have a leading space
 - [Wikipedia – Metric prefix](https://en.wikipedia.org/wiki/Metric_prefix)
 - [Bureau Internationaldes Poids et Mesures – The InternationalSystem of Units(SI)](https://www.bipm.org/utils/common/pdf/si-brochure/SI-Brochure-9-EN.pdf)
 - [Wikipedia – Square metre](https://en.wikipedia.org/wiki/Square_metre)
+- [CJK Compatibility](https://www.unicode.org/charts/PDF/U3300.pdf)
