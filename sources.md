@@ -11,3 +11,4 @@
 - [PHP: BCMath Arbitrary Precision Mathematics](https://www.php.net/manual/book.bc.php)
 - Goldberg, David. [What Every Computer Scientist Should Know About Floating Point Arithmetic](http://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.39.2736), 1991.
 - [How to install php-bcmath on Ubuntu 16.04 (Xenial Xerus)](https://www.howtoinstall.co/en/ubuntu/xenial/php-bcmath)
+- [Github: wmde/Number](https://github.com/wmde/Number)
