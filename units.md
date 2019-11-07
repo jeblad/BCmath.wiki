@@ -30,3 +30,4 @@ Units are the last string of chars in the value, and should have a leading space
 
 - [NIST Special Publication 330 – The International System of Units (SI)](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.330-2019.pdf)
 - [Wikipedia – Metric prefix](https://en.wikipedia.org/wiki/Metric_prefix)
+- [Bureau Internationaldes Poids et Mesures – The InternationalSystem of Units(SI)](https://www.bipm.org/utils/common/pdf/si-brochure/SI-Brochure-9-EN.pdf)
