@@ -1,0 +1,1 @@
+It is possible to create a docker container for the extension, see [MediaWiki-Docker/Extension/BCmath](https://www.mediawiki.org/wiki/MediaWiki-Docker/Extension/BCmath). This is a variant (override) of the ordinary [Mediawiki-Docker container](https://www.mediawiki.org/wiki/MediaWiki-Docker).
